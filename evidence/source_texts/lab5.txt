@@ -1,0 +1,244 @@
+Introduction 
+For this lab, I built a full -stack Task Manager application using a React frontend, a 
+Node.js/Express backend, and MongoDB for persistent storage. The purpose of the lab was to 
+move beyond simple AI-generated code snippets and use AI as an engineering assistant while 
+I acted as the architect, reviewer, and editor of the application. 
+The final application supports creating, reading, updating, deleting, filtering, and completing 
+tasks. Each task follows a shared contract between the frontend and backend: 
+{ 
+  id: string, 
+  title: string, 
+  category: string, 
+  priority: "low" | "medium" | "high", 
+  dueDate: string, 
+  completed: boolean 
+} 
+The project includes frontend unit tests, backend integration tests, and end-to-end tests. 
+Project Overview 
+I selected the Task Manager project option. The application allows users to create tasks with 
+a title, category, priority, due date, and completion status. Users can filter tasks by category, 
+mark tasks as completed, and delete tasks. 
+The final stack includes: 
+• React for the frontend user interface 
+• Vite for frontend development tooling 
+• Node.js and Express for the backend API 
+• MongoDB and Mongoose for persistent storage 
+• Vitest and React Testing Library for frontend unit tests 
+• Jest and Supertest for backend integration tests 
+• Playwright for end-to-end testing 
+Architecture 
+The application was organized into separate frontend and backend folders. This separation 
+made the system easier to understand and maintain. 
+The frontend contains: 
+• App.jsx for main state and API integration 
+• TaskForm.jsx for creating tasks 
+• TaskFilter.jsx for filtering by category 
+• TaskList.jsx for rendering task lists 
+• TaskItem.jsx for individual task display and actions 
+• api.js for frontend API calls 
+• styles.css for UI styling 
+The backend contains: 
+• app.js for the Express application and API routes 
+• server.js for MongoDB connection and server startup 
+• tasks.integration.test.js for backend integration tests 
+• jest.config.js for Jest configuration 
+This structure separates UI, API communication, backend routing, database schema, and tests. 
+Backend Implementation 
+The backend exposes four REST APIs: 
+GET /api/tasks 
+POST /api/tasks 
+PUT /api/tasks/:id 
+DELETE /api/tasks/:id 
+The backend uses Express middleware: 
+app.use(cors()); 
+app.use(express.json({ limit: '10kb' })); 
+MongoDB persistence is handled through Mongoose. The Task schema includes: 
+title, 
+category, 
+priority, 
+dueDate, 
+completed 
+The backend also converts MongoDB  _id into frontend-friendly id, which fixed the contract 
+mismatch between MongoDB and React. 
+Meaningful HTTP status codes were used: 
+• 200 OK for successful reads and updates 
+• 201 Created for task creation 
+• 204 No Content for deletion 
+• 400 Bad Request for invalid input 
+• 404 Not Found for missing tasks 
+• 500 Internal Server Error for unexpected server errors 
+Frontend Implementation 
+The frontend was built incrementally using reusable React components. The main application 
+state is managed in App.jsx with React hooks. The app loads tasks from the backend when it 
+starts, creates new tasks through the backend API, updates completion stat us with PUT, and 
+deletes tasks with DELETE. 
+The UI includes: 
+• A task creation form 
+• Category filtering 
+• Task summary counts 
+• Task cards 
+• Completed task styling 
+• Priority and status badges 
+• Responsive layout 
+Accessibility improvements include labels,  aria-label values, validation messages, and 
+keyboard-friendly form controls. 
+Contract Alignment 
+A major part of the lab was making sure the frontend and backend agreed on the task structure. 
+I identified an important mismatch during review: 
+The frontend expected: 
+id 
+completed 
+category 
+priority 
+dueDate 
+However, the earlier backend version used MongoDB  _id and did not fully 
+support completed and category. 
+I fixed this by updating the MongoDB schema and response transformation so the API returns: 
+id: ret._id.toString() 
+and removes _id from the API response. I also removed the older status field from the frontend 
+so completed became the single source of truth. 
+Majority Problem and Improvement 
+One example of the “majority problem” occurred when the AI initially generated a generic 
+backend pattern using an in-memory array. This was useful for learning Express, but it did not 
+meet the lab requirement for persistent storage. 
+I corrected this by asking for a MongoDB and Node.js implementation. The final backend uses 
+Mongoose, validates task fields, persists tasks in MongoDB, and returns data in the same 
+contract expected by the frontend. 
+This improved the application because tasks now remain saved after refreshing the page or 
+restarting the frontend. 
+Testing and Validation 
+The project includes three layers of testing. 
+Frontend Unit Testing 
+Frontend unit tests were created using Vitest and React Testing Library. 
+Test cases include: 
+• TaskForm renders input fields 
+• TaskForm shows validation when title is empty 
+• TaskForm calls onAddTask for valid input 
+• TaskList shows “No tasks available” 
+• TaskItem calls the delete function 
+Command: 
+cd task-manager-app/frontend 
+npm test 
+ 
+Backend Integration Testing 
+Backend integration tests were created using Jest and Supertest. These tests validate the 
+Express API and MongoDB interaction. 
+Test cases include: 
+• GET /api/tasks returns tasks 
+• POST /api/tasks creates a task 
+• POST /api/tasks rejects empty title 
+• PUT /api/tasks/:id updates completion status 
+• DELETE /api/tasks/:id deletes a task 
+Command: 
+cd task-manager-app/backend 
+npm test 
+Verified output: 
+
+ 
+End-to-End Testing 
+End-to-end tests were created using Playwright. The E2E test simulates a real user workflow 
+from the browser through the backend. 
+The Playwright test verifies that a user can: 
+• Create a task 
+• See the task appear in the UI 
+• Mark the task as completed 
+• Filter by category 
+• Delete the task 
+Command: 
+cd task-manager-app/frontend 
+npm run test:e2e 
+Verified output: 
+
+ 
+Prompt Log 
+The following are the major prompts used during the lab. Small clarification prompts are 
+omitted. 
+Prompt 1: Architecture and Scaffold 
+“Act as a senior software architect. Generate a React frontend and Node/Express backend 
+structure for a Task Manager app. Separate concerns into components, routes, controllers, 
+models and config. Use MongoDB and include dependencies. Explain why each arch itectural 
+choice is made.” 
+Prompt 2: Main React App Structure 
+“Create the main App.jsx structure for a Task Manager app. The page should have a header, 
+task creation section, task filter section, and task list section. Use React functional components 
+and hooks. Keep the code simple and student -friendly. Use separate components named 
+TaskForm, TaskFilter, TaskList, and TaskItem.” 
+Prompt 3: TaskForm Component 
+“Create a React component called TaskForm.jsx for adding a new task. Requirements: Use 
+useState for form fields. Fields: title, category, priority, dueDate. Category options: School, 
+Work, Personal. Priority options: low, medium, high. Validate that title is not empty. On submit, 
+
+call a prop function named onAddTask. Clear the form after successful submission. Use simple 
+CSS class names. Add comments explaining important logic.” 
+Prompt 4: TaskForm Review and Refactor 
+“Review this TaskForm component as a senior developer. Check if it is too tightly coupled, 
+missing accessibility labels, or has weak validation. Refactor it to improve readability, 
+accessibility, and maintainability without changing the main logic. Explain  what was 
+improved.” 
+Prompt 5: TaskList Component 
+“Create a React component called TaskList.jsx. Requirements: It receives tasks as props. It 
+receives onToggleComplete and onDeleteTask as props. If there are no tasks, show ‘No tasks 
+available’. Render each task using a separate TaskItem component. Keep the component simple 
+and readable.” 
+Prompt 6: TaskItem Component 
+“Create a React component called TaskItem.jsx. Requirements: Display task title, category, 
+priority, due date, and completion status. Add a checkbox to mark task as completed. Add a 
+delete button. If completed is true, visually show the task as completed using a CSS class. Use 
+accessible button labels. Receive task, onToggleComplete, and onDeleteTask as props.” 
+Prompt 7: TaskFilter Component 
+“Create a React component called TaskFilter.jsx. Requirements: It should filter tasks by 
+category. Options: All, School, Work, Personal. Receive selectedCategory and 
+onCategoryChange as props. Use a dropdown select element. Add a label for accessibility.” 
+Prompt 8: Frontend API Service 
+“Create a frontend API service file called api.js for the Task Manager app. Requirements: Use 
+fetch API. Base URL should be http://localhost:5000/api/tasks. Functions needed: getTasks(), 
+createTask(task), updateTask(id, updatedTask), deleteTask(id). Each function should handle 
+errors using try/catch. Return JSON response. Keep the code beginner-friendly.” 
+Prompt 9: Connect Frontend to Backend 
+“Update App.jsx to connect the frontend with backend API service. Requirements: Import 
+getTasks, createTask, updateTask, deleteTask from api.js. Load tasks when the app starts using 
+useEffect. Add task using createTask. Toggle task completion using updateT ask. Delete task 
+using deleteTask. Add loading state. Add error message state. Apply category filtering before 
+passing tasks to TaskList.” 
+Prompt 10: Contract Review 
+“Check whether my frontend expects the same task structure as the backend. Expected Task 
+Contract: { id: string, title: string, completed: boolean, category: string, priority: ‘low’ | 
+‘medium’ | ‘high’, dueDate: string }. Review the frontend code and ident ify any mismatch in 
+field names such as id vs _id, completed vs isCompleted, or tasks vs taskList. Suggest fixes.” 
+Prompt 11: UI Styling 
+“Create a simple CSS file for the Task Manager frontend. Requirements: Clean centered layout. 
+Card style task items. Different visual style for completed tasks. Space between form fields. 
+Buttons should look simple and readable. Do not use advanced design.  Keep CSS student -
+friendly.” 
+Prompt 12: Frontend Unit Tests 
+“Create beginner-friendly frontend unit tests for React Task Manager components. Use Vitest 
+and React Testing Library. Test cases: TaskForm renders input fields. TaskForm shows 
+validation when title is empty. TaskForm calls onAddTask when valid task is sub mitted. 
+TaskList shows ‘No tasks available’ when task list is empty. TaskItem calls delete function 
+when delete button is clicked. Explain how to run the tests.” 
+Prompt 13: Backend APIs 
+“Act as a senior Node.js and Express backend developer. Build a beginner -friendly backend 
+for a Task Manager full-stack application using Express. Create all CRUD REST APIs in one 
+project: GET /api/tasks, POST /api/tasks, PUT /api/tasks/:id, DELETE /api/ta sks/:id. 
+Requirements: Use Node.js + Express. Use an in-memory array first. Include full server.js code. 
+Include required dependencies and npm install commands. Add express.json() and cors 
+middleware. Use proper REST conventions and meaningful HTTP status codes.” 
+Prompt 14: Final Testing Plan 
+“Act as a full -stack QA testing engineer. My Task Manager app is completed with React 
+frontend and Node.js/Express backend. Now create a complete final testing plan for my lab 
+submission. Include manual testing checklist, API testing using Postman or Thund er Client, 
+integration testing using Jest + Supertest, end-to-end testing using Playwright, commands, test 
+cases, expected outputs, common errors and fixes, and screenshots.” 
+Reflection 
+In this lab, I used AI as a force multiplier, but I did not treat it as an autopilot. I acted as the 
+architect by deciding the stack, reviewing the structure, and aligning the frontend and backend 
+contract. I acted as the editor by identifying mismatches, asking for refactors, improving 
+accessibility, replacing weak backend patterns, and validating the application with tests. 
+The most important correction was changing the backend from a temporary in -memory 
+implementation to a MongoDB-backed implementation. Another important improvement was 
+fixing the contract mismatch between MongoDB _id and the frontend id. These changes made 
+the app more reliable and closer to a real full-stack application. 
+The testing workflow also improved the project. Unit tests verified individual React 
+components, integration tests verified the API and database layer, and Playwright tested a full 
+user journey through the application. This gave me more confidence that the full-stack system 
+works as expected. 

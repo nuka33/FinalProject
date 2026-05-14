@@ -1,0 +1,103 @@
+Week 1 Lab Report: Vibe Coding a Tic-Tac-Toe Game in Python 
+1. Introduction 
+In this lab, I implemented a Tic-Tac-Toe game using Python and the tkinter library by applying 
+the concept of “vibe coding,” where software is generated using natural language prompts 
+instead of writing code manually. The objective was to use AI tools to progressively build three 
+versions of the game: a basic local version, an enhanced version with scoring and UI 
+improvements, and a network -based multiplayer version. This lab helped in understanding 
+prompt engineering techniques such as role prompting, zero -shot prompting, and iterative 
+refinement. 
+2. Part 1 – Basic Prototype 
+Prompt Used 
+You are an expert Python developer. Write a complete Python program using tkinter that creates 
+a simple two -player Tic-Tac-Toe game for one computer. The game should have a 3x3 grid, 
+allow Player X and Player O to take turns by clicking buttons, detect win s and draws, display 
+the result, and allow the board to reset for a new game. Keep the code clean, readable, and easy 
+to test. 
+Implementation Summary 
+The AI generated a complete tkinter -based Tic-Tac-Toe game with a 3x3 grid. Each cell was 
+represented as a button, and players alternated turns by clicking on empty cells. The game 
+included logic to detect wins across rows, columns, and diagonals, as well as draw conditions. 
+A reset button was also implemented to restart the game. 
+Reflection 
+In Part 1, I used an chatgpt to generate a basic Tic-Tac-Toe game using Python and the tkinter 
+library. The prompt clearly specified that I wanted a two -player game with a 3x3 grid, turn -
+based interaction, win/draw detection, and a reset option. The AI was able to understand the 
+requirements correctly and generated a complete working script in the first attempt. 
+When I ran the code, the user interface rendered properly with a clear grid layout and 
+responsive buttons. The game logic also worked as expected. Players were able to take turns, 
+and the system correctly detected winning conditions across rows, columns, and diagonals. The 
+draw condition was also handled correctly when all cells were filled. The reset button 
+successfully cleared the board and allowed a new game to start. 
+Overall, the AI performed well in interpreting the rules of Tic-Tac-Toe and implementing them 
+accurately. I did not face any major bugs in this stage, and only minor testing was required to 
+confirm all functionalities. This part showed that clear and specific prompting can produce 
+correct and usable code even in a zero-shot scenario. 
+3. Part 2 – Iterative Refinement 
+Prompt 1 (Score System) 
+Modify it to add a scoring system that tracks Player X wins, Player O wins, and draws across 
+multiple rounds. Also add a Play Again button that clears only the board for the next round 
+without resetting the scores. Keep the code clean and preserve the existing functionality. 
+Prompt 2 (UI Improvement) 
+Now improve the appearance of this tkinter Tic -Tac-Toe game. Increase font sizes, add 
+padding, use pleasant background colors, make the layout cleaner, and make the buttons easier 
+to read. Do not change the game logic unless necessary. Keep it simple and professional. 
+Implementation Summary 
+The game was enhanced to include a score tracking system that maintained counts of Player X 
+wins, Player O wins, and draws across multiple rounds. A “Play Again” button was added to 
+reset only the board while preserving scores. Additionally, UI improvement s were 
+implemented, including better font sizes, padding, color themes, and overall layout 
+enhancements. 
+Reflection 
+In Part 2, I followed an iterative refinement approach instead of generating code from scratch. 
+I first asked the AI to add a scoring system and a Play Again button. This modification worked 
+correctly, and the game was able to track wins, losses, and draws  across multiple rounds. The 
+Play Again button successfully reset only the board without affecting the scores. 
+After confirming that the logic worked correctly, I prompted the AI to improve the visual 
+appearance of the game. The UI was enhanced with larger fonts, better spacing, background 
+colors, and improved button styling. These changes made the game more user -friendly and 
+visually appealing. 
+This part helped me understand the importance of breaking tasks into smaller prompts rather 
+than asking for everything at once. By refining step by step, I was able to get accurate results 
+and avoid confusion in the AI-generated code. The iterative process also made debugging easier 
+and improved the overall quality of the application. 
+4. Part 3 – Advanced Architecture (Network Multiplayer) 
+Prompt 1 (Architecture Explanation) 
+You are an expert Python network programmer. Explain step by step how to build a peer -to-
+peer style Tic -Tac-Toe game in Python using sockets and tkinter, where a central server 
+synchronizes the game state between two clients. 
+Prompt 2 (Server Code) 
+Write a Python server script for a network Tic-Tac-Toe game. Use the socket library. The server 
+should listen on a given host and port, accept exactly two client connections, assign Player X 
+and Player O, and relay moves between the two clients so both stay synchronized. 
+Prompt 3 (Client Code) 
+Modify my existing tkinter Tic -Tac-Toe game into a network client. Remove local turn -
+switching logic and instead connect to a server using sockets. The client should send moves to 
+the server, receive opponent moves, and update the UI accordingly. 
+Implementation Summary 
+The application was transformed into a multiplayer system using a client -server architecture. 
+A server program was developed to manage connections between two clients and maintain the 
+game state. Each client used a tkinter interface to display the board and communicate with the 
+server through sockets. The server handled move validation, turn management, and 
+synchronization between both players. 
+5. Feedback Loop (Bug and Fix) 
+During the development of Part 3, I encountered multiple issues. One major issue was a 
+connection error: [WinError 10054] An existing connection was forcibly closed by the remote 
+host. This occurred because the server program terminated after accepting two client 
+connections, causing the clients to lose connection. 
+To fix this, I modified the server code to keep running continuously using a loop, ensuring that 
+it remained active while the game was in progress. This resolved the connection issue. 
+Another issue was related to the client program, where the socket listener thread was updating 
+tkinter components directly. Since tkinter is not thread -safe, this caused instability and 
+occasional crashes. I refined the code so that all UI updates were han dled through the main 
+thread using safe methods, which improved reliability. 
+This feedback loop demonstrated how important it is to clearly describe problems to the AI and 
+refine prompts step by step to reach a correct solution. 
+6. Conclusion 
+This lab provided a practical understanding of vibe coding and prompt engineering. I learned 
+how to generate working applications using natural language prompts and how to refine them 
+iteratively. The process also highlighted the importance of debugging AI -generated code and 
+understanding underlying concepts such as threading and networking. Overall, this exercise 
+improved my ability to guide AI tools effectively and build complete applications with minimal 
+manual coding. 
+ 

@@ -1,0 +1,118 @@
+Lab 2 Report – AI Code Evaluation (Tic-Tac-Toe) 
+1. Overview 
+In this lab, I generated object -oriented Tic-Tac-Toe implementations using three AI models: 
+ChatGPT, Gemini, and Claude. Each model was given the same prompt to ensure a fair 
+comparison. The generated code was first tested manually and then evaluated using  Pylint, 
+Radon, and Lizard tools. The purpose of this lab was not only to check whether the code works 
+but also to analyze its design quality, readability, maintainability, and complexity. 
+2. Model 1 – ChatGPT 
+Functional and Design Observations 
+The ChatGPT implementation is well structured and follows object-oriented design principles 
+effectively. The code separates responsibilities into different classes such as Board, Player, 
+Game, and Console UI. This makes the code modular and easier to understand. 
+Pylint Results 
+• Score: 8.96/10  
+• Issues identified:  
+o Missing module and function docstrings  
+o Some classes have too few public methods  
+o Minor formatting issue (missing final newline)  
+Overall, the code quality is good but lacks proper documentation. 
+Radon Results 
+• Complexity: Mostly A grade with one B grade (Board.get_winner with complexity 9)  
+• Maintainability Index: A  
+This indicates that the code is clean and maintainable. 
+Lizard Results 
+• No major complexity warnings  
+• Moderate complexity in methods like get_winner and play  
+Overall, the code is not overly complex and remains manageable. 
+3. Model 2 – Gemini 
+Functional and Design Observations 
+The Gemini implementation is simpler and shorter compared to the other models. While the 
+program works correctly, it has fewer classes and less separation of responsibilities. The design 
+is more basic and less modular. 
+Pylint Results 
+• Score: 8.17/10  
+• Issues identified:  
+o Trailing whitespace  
+o Missing docstrings  
+o Classes with too few public methods  
+The code has more style-related issues compared to ChatGPT. 
+Radon Results 
+• Complexity: All A grades  
+• Maintainability Index: A  
+This shows that the code is simple and easy to maintain. 
+Lizard Results 
+• Very low complexity across all functions  
+• Small and simple functions  
+The code is easy to read but lacks advanced structure. 
+4. Model 3 – Claude 
+Functional and Design Observations 
+The Claude implementation is the most advanced among the three. It includes additional 
+features such as an AI player, game engine, and more detailed UI handling. It demonstrates 
+strong object-oriented design but is significantly larger and more complex. 
+Pylint Results 
+• Score: 9.35/10  
+• Issues identified:  
+o Too many arguments in some methods  
+o Missing docstrings  
+o Unnecessary use of else after return  
+Despite these issues, it achieved the highest score. 
+Radon Results 
+• Complexity: Mostly A grades with a few B grades (e.g., minimax function with 
+complexity 9)  
+• Maintainability Index: A  
+The code remains maintainable despite its complexity. 
+Lizard Results 
+• Higher complexity in functions such as minimax and play_game  
+• Large number of functions (46)  
+The code is more complex but still within acceptable limits. 
+5. Comparison Table 
+Criteria ChatGPT Gemini Claude 
+Functional Correctness Good Good Very Good 
+OO Design Quality Strong Basic Excellent 
+Readability Good Very Easy Moderate 
+Maintainability High High High 
+Pylint Score 8.96 8.17 9.35 
+Radon Metrics Mostly A, few B All A Mostly A, few B 
+Lizard Findings Moderate complexity Very low Higher complexity 
+ 
+6. Final Conclusion 
+Claude produced the best overall solution because it has the highest Pylint score and 
+demonstrates strong object -oriented design with additional features. However, it is more 
+complex and harder to understand. 
+ChatGPT provides a good balance between readability and design. The code is modular, clear, 
+and easy to maintain without unnecessary complexity. 
+Gemini produced the simplest solution. It is easy to understand and has very low complexity, 
+but its design is less advanced compared to the other models. 
+7. Reflection 
+In this lab I learned that a working program is not always the best designed program. For 
+example, the Gemini code was simple and easy to read but it did not have strong object-oriented 
+structure like ChatGPT or Claude. The Claude model produced a more advanced solution with 
+better design, but it was more complex and harder to understand. ChatGPT provided a good 
+balance between simplicity and design, which makes it easier to maintain. 
+The tools such as Pylint, Radon, and Lizard helped to evaluate the quality of the code more 
+clearly. In most cases, the results from these tools matched my manual analysis. This lab 
+showed that it is important to test and evaluate AI -generated code instead of directly trusting 
+it. 
+Screenshots 
+Chatgpt 
+ 
+ 
+
+ 
+ 
+Gemini 
+
+ 
+ 
+
+ 
+Cluade ai 
+ 
+
+ 
+ 
+
+ 
+ 
+ 

@@ -1,0 +1,34 @@
+Week 3 Lab Report: Review, Refine, and Own AI-Generated Code
+1. Intent Analysis (Part 1)
+In Part 1, I used the following prompt to generate a Python script:
+Prompt Used:
+Write a Python script that reads a CSV file of student grades, drops the lowest score for each student, and calculates the final average for each student. Use only built-in Python standard libraries. Do not use Pandas or any external libraries.
+The AI-generated solution successfully followed the given instructions. It used only built-in Python libraries and avoided external libraries such as Pandas, which was an important requirement. The script correctly processed the CSV file, extracted student grade values, removed the lowest score for each student, and calculated the final average accurately.
+While reviewing the output, I noticed that the AI added additional features such as input validation and command-line argument handling. These features were not explicitly requested in the prompt but improve the robustness of the script. This indicates that the AI tends to generate more generalized or production-ready solutions instead of minimal ones, which reflects the “majority solution” tendency discussed in the lab.
+Overall, the implementation matched the intent of the prompt, but careful review was necessary to confirm that all constraints were followed and that no unnecessary assumptions were introduced.
+2. Refactoring and Code Review (Part 2)
+Prompt Used for Initial Code Generation:
+Write a Python function for a password strength validator. The function should check for minimum length, presence of uppercase letters, lowercase letters, numbers, and special characters. Return whether the password is valid along with details of each condition.
+The AI generated a password validation function that checked all required conditions and returned structured results. The code was readable, concise, and functionally correct.
+Prompt Used for Code Review:
+Review the following Python password validator function for readability, structure, and maintainability. Identify any issues such as long functions, mixed responsibilities, unclear naming, or complexity. Do not modify the code yet, only provide feedback.
+The review highlighted that the code was already well-structured and easy to understand. However, it pointed out that the function combined multiple responsibilities, such as validation logic and result formatting, into a single block. It also noted that returning a dictionary directly could become less maintainable if the program grows in complexity.
+Prompt Used for Refactoring:
+Refactor the following password validator code to improve modularity, clarity, and maintainability. Break the logic into smaller helper functions such as has_minimum_length, has_uppercase_letter, has_lowercase_letter, has_number, and has_special_character. Keep the code simple, readable, and easy to test. Return the same kind of result dictionary as the original version.
+After refactoring, the code was improved by breaking the validation logic into smaller, reusable helper functions. Each function handled a single responsibility, such as checking for uppercase letters or minimum length. This significantly improved readability and modularity.
+The refactored design makes the code easier to maintain and extend. If new validation rules are added in the future, they can be implemented as separate functions without modifying the main logic extensively. Additionally, this structure makes the code easier to test because each component can be verified independently.
+3. Testing Approach (Part 3)
+Prompt Used for Test Generation:
+Write unit tests using Python's unittest framework for the password validator function. Include test cases for valid passwords, empty strings, very short passwords, missing uppercase letters, missing lowercase letters, missing numbers, missing special characters, passwords with only numbers, only letters, Unicode characters, and long passwords.
+The generated test suite covered a wide range of scenarios, including both normal cases and edge cases. Tests were written to verify valid passwords as well as invalid ones that fail specific conditions such as missing uppercase letters, numbers, or special characters.
+Special attention was given to edge cases such as empty strings, very short passwords, and passwords containing Unicode characters. These cases are important because they are often overlooked in basic implementations but can reveal hidden issues in validation logic.
+All tests were executed successfully, confirming that the refactored password validator behaves as expected under different conditions.
+4. Testing Reflection
+The testing phase played a crucial role in validating the correctness and reliability of the password validator. By systematically testing various scenarios, I ensured that the function handles both typical inputs and edge cases effectively.
+The tests did not reveal any major flaws in the implementation, which indicates that both the original and refactored logic were correct. However, writing these tests provided confidence that the function performs consistently across different inputs.
+This process also helped me take ownership of the AI-generated code. Instead of assuming the code was correct, I verified its behavior through structured testing. This reinforced the importance of testing as a key step in software development, especially when working with AI-generated solutions.
+Additionally, the exercise demonstrated that even well-written code must be validated thoroughly. Testing not only confirms correctness but also improves understanding of how the code behaves in different situations.
+5. Conclusion
+This lab provided valuable insight into working with AI-generated code. It emphasized that AI output should not be treated as a final solution but rather as a starting point that requires review, refinement, and validation.
+Through this process, I learned how to critically evaluate whether the generated code meets the original intent, identify areas for improvement, and enhance code quality through refactoring. The testing phase further reinforced the importance of verifying functionality and handling edge cases.
+Overall, this lab helped me understand the importance of code readability, maintainability, and testing in establishing ownership of software. It also highlighted that responsible use of AI in programming involves careful analysis and validation rather than blind acceptance of generated solutions.

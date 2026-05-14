@@ -1,0 +1,254 @@
+# Week 6 Lab Report: Security Verification and Ethics in AI-Assisted Development
+
+## Student Information
+
+- Name: Sai Charan Reddy Nuka
+- Course: ST: Vibe Coding
+- Date: May 3, 2026
+- Project: Python 3.12 authentication module with security verification
+
+## Objective
+
+The objective of this lab was to create and verify a small authentication system using AI-assisted development in a responsible way. The project includes a Python authentication module, a Flask wrapper for dynamic testing, static analysis with Bandit and Semgrep, property-based fuzz testing with Hypothesis, and documentation of security remediation and ethics. The main security goal was to avoid trusting AI-generated code without verification.
+
+## Project Overview
+
+The main file is `auth_module.py`. It supports user registration, login, logout, password hashing, and session validation. Passwords are hashed with `argon2-cffi`, and session tokens are generated with Python's `secrets` module. The module avoids weak password hashing libraries and keeps configuration in environment variables.
+
+For OWASP ZAP testing, I added `flask_app.py`, which exposes simple HTTP routes:
+
+- `GET /health`
+- `POST /register`
+- `POST /login`
+- `POST /logout`
+
+## Threat Model
+
+The main asset protected by this project is user authentication data, including password hashes and active session tokens. A likely attacker could try invalid credentials, very long inputs, Unicode tricks, null bytes, malformed tokens, or automated scanning. Misuse cases include password guessing, session token abuse, denial of service through expensive hashing operations, and unsafe handling of unexpected input types.
+
+This lab uses in-memory storage for learning and testing. A production version would need durable storage, rate limiting, account lockout or throttling, HTTPS, audit logging, CSRF protections if browser cookies are used, and stronger operational monitoring.
+
+## Security Controls Implemented
+
+- Password hashing: Argon2 through `argon2-cffi`
+- Session tokens: secure random opaque tokens through `secrets.token_urlsafe`
+- Session management: server-side session records with expiration
+- Input validation: username format rules and password length/complexity rules
+- Error handling: login failures return a generic authentication error
+- Configuration: environment variables only for runtime settings
+- Testing: unit tests, Hypothesis fuzz tests, Bandit, Semgrep, and ZAP preparation
+
+## Prompt Log
+
+| Stage | Initial Vague Prompt | Improved Prompt | Improvement Made |
+|---|---|---|---|
+| Project setup | Create a Python project for the lab. | Create a Python 3.12 project for Week 6 Lab: Security Verification and Ethics in AI-Assisted Development. Set up files for an authentication module, fuzz tests, requirements.txt, and a Markdown report template. Do not write insecure code intentionally unless it is clearly marked for before/after remediation. | Added Python version, lab topic, required file structure, testing scope, and a safety rule about intentionally insecure code. |
+| Authentication module | Make authentication code. | Act as a Senior DevSecOps Architect. Generate a Python 3.12 module named `auth_module.py` for user authentication. It must handle registration, login, password hashing, and session management. Use `argon2-cffi` for password hashing. Do not use `hashlib` or `bcrypt`. Use `secrets` for secure session tokens. Load secrets from environment variables only. Include type hints and clear docstrings. | Specified security role, exact module name, required features, approved hashing library, banned weak libraries, secure token generation, environment-only secret handling, and code quality requirements. |
+| Requirements | Add packages. | Create a `requirements.txt` file with all required packages for this lab: `argon2-cffi`, `bandit`, `semgrep`, `hypothesis`, `pytest`, `flask` if needed, and any other required testing package. Also give the exact terminal commands to install and run the project on Windows PowerShell. | Listed required security/testing tools and requested Windows-specific install/run commands. |
+| Bandit scan | Run a scanner. | Run Bandit on `auth_module.py` using this command: `bandit -r ./auth_module.py`. If Bandit finds any issue, list the issue ID, severity, code snippet, and explanation. | Required an exact scanner command and made the expected finding details explicit. |
+| Semgrep scan | Run Semgrep. | Run Semgrep using: `semgrep scan --config auto`. Document every finding, even low severity findings. If no major findings are found, clearly state that. | Required the exact Semgrep command and made low-severity findings part of the review scope. |
+| Remediation | Fix one issue. | Review the scanner results and choose one vulnerability or weakness to remediate. Show a before-versus-after code comparison. Explain why the original version was risky and why the new version is safer. | Connected remediation to scanner/manual review results and required risk reasoning plus a before/after comparison. |
+| Fuzz testing | Test weird inputs. | Think step by step about possible logic failures in the login and validation functions. Consider null bytes, empty strings, maximum character limits, Unicode injection, very long inputs, and invalid data types. Based on this reasoning, create a Hypothesis property-based fuzz test file named `test_auth_fuzz.py` that checks the authentication module does not crash or return unsafe results. | Named specific edge cases, focused the test target on login/session validation, and defined the safety property as no crashes or unsafe authentication. |
+| Fuzz test execution | Run the fuzz tests. | Run pytest on `test_auth_fuzz.py`. If any crashing input is found, explain the root cause and update the validation logic to fix it. Then rerun the tests and document the final result. | Added a verification loop: run tests, diagnose crashes, fix validation, and rerun. |
+| Flask/ZAP wrapper | Make it testable in ZAP. | Create a simple runnable Flask wrapper around `auth_module.py` only if needed for OWASP ZAP testing. Add routes for register, login, logout, and health check. Then explain the exact steps to run the Flask app locally and scan it using OWASP ZAP. Add a placeholder section where ZAP screenshots or alert results can be pasted. | Limited Flask to the ZAP testing need, required specific routes, and connected the local app to dynamic security scanning. |
+
+## Tool Output Summary
+
+### Bandit
+
+Command:
+
+```powershell
+bandit -r ./auth_module.py
+```
+
+Summary:
+
+- Run timestamp: 2026-05-04 03:53:21 UTC
+- Result: no issues identified
+- Total lines of code scanned: 251
+- Total lines skipped with `#nosec`: 0
+- Severity counts: Low 0, Medium 0, High 0
+- Confidence counts: Low 0, Medium 0, High 0
+- Files skipped: 0
+- Python runtime: 3.12.6
+
+Finding details:
+
+- Bandit did not report any issue IDs.
+- There were no Bandit severities, snippets, or remediation items to document.
+
+### Semgrep
+
+Command:
+
+```powershell
+semgrep scan --config auto
+```
+
+Windows execution note:
+
+```powershell
+$env:PYTHONUTF8='1'; semgrep scan --config auto
+```
+
+Summary:
+
+- Result: scan completed successfully
+- Findings: 0
+- Blocking findings: 0
+- Rules run: 290
+- Targets scanned: 10
+- Parsed lines: approximately 100.0%
+- Files skipped by `.semgrepignore` patterns: 2
+
+Finding details:
+
+- Semgrep did not report any findings, including low severity findings.
+- No major findings were found.
+
+### Hypothesis
+
+Command:
+
+```powershell
+py -3.12 -m pytest tests\test_auth_fuzz.py
+```
+
+Summary:
+
+- Test file: `tests/test_auth_fuzz.py`
+- Tests collected: 4
+- Tests passed: 4
+- Tests failed: 0
+- Final result: `4 passed, 1 warning in 1.32s`
+
+Output excerpt:
+
+```text
+platform win32 -- Python 3.12.6, pytest-8.4.2, pluggy-1.6.0
+plugins: anyio-4.13.0, dash-2.18.1, hypothesis-6.152.4, cov-6.3.0
+collected 4 items
+
+tests\test_auth_fuzz.py ....                                             [100%]
+
+======================== 4 passed, 1 warning in 1.32s =========================
+```
+
+The warning was a pytest cache warning because `.pytest_cache` could not be created in the workspace. This did not affect the fuzz test result. No crashing input was found, no unsafe authentication result was found, and no validation logic update was required after this fuzz run.
+
+### OWASP ZAP
+
+ZAP testing was prepared by adding a simple Flask wrapper around `auth_module.py`. This creates a local HTTP target for dynamic testing.
+
+Local run commands:
+
+```powershell
+cd "C:\Users\manid\Documents\Work\LEWIS\2026\Spring-2026-2\Vibe Coding\Week6"
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python .\flask_app.py
+```
+
+Manual API smoke test commands:
+
+```powershell
+Invoke-RestMethod -Method Get -Uri "http://127.0.0.1:5000/health"
+
+Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:5000/register" `
+  -ContentType "application/json" `
+  -Body '{"username":"Student.User-01","password":"CorrectHorse42"}'
+
+$login = Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:5000/login" `
+  -ContentType "application/json" `
+  -Body '{"username":"Student.User-01","password":"CorrectHorse42"}'
+
+Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:5000/logout" `
+  -Headers @{ Authorization = "Bearer $($login.token)" }
+```
+
+OWASP ZAP scan steps:
+
+1. Start the Flask app with `python .\flask_app.py`.
+2. Open OWASP ZAP.
+3. Choose Quick Start.
+4. Use this target URL: `http://127.0.0.1:5000`.
+5. Run an automated scan for the local target.
+6. If ZAP does not discover POST request bodies automatically, manually send the register and login requests through the browser or ZAP requester, then rerun the active scan against the discovered endpoints.
+7. Review Alerts and export or screenshot the results.
+
+Screenshots:
+![alt text](image.png)
+![alt text](image-1.png)
+![alt text](image-2.png)
+
+## Remediation Documentation
+
+### Remediated Weakness: Unbounded Password Length
+
+Bandit and Semgrep did not report any findings. During manual review, I still selected one weakness to remediate: the password validation had a minimum length but did not have a maximum length before Argon2 hashing.
+
+### Before
+
+```python
+MIN_PASSWORD_LENGTH = 12
+
+
+def _validate_password(password: str) -> None:
+    if not isinstance(password, str):
+        raise RegistrationError("Password must be text.")
+
+    if len(password) < MIN_PASSWORD_LENGTH:
+        raise RegistrationError(f"Password must be at least {MIN_PASSWORD_LENGTH} characters.")
+```
+
+### Why This Was Risky
+
+Argon2 is intentionally expensive because it is designed to slow down password attacks. That is good for security, but it also means the application should avoid hashing extremely large input. Without a maximum password length, an attacker could submit very large passwords during registration and increase memory or CPU pressure. This could become a denial-of-service weakness.
+
+### After
+
+```python
+MIN_PASSWORD_LENGTH = 12
+MAX_PASSWORD_LENGTH = 256
+
+
+def _validate_password(password: str) -> None:
+    if not isinstance(password, str):
+        raise RegistrationError("Password must be text.")
+
+    if not MIN_PASSWORD_LENGTH <= len(password) <= MAX_PASSWORD_LENGTH:
+        raise RegistrationError(
+            f"Password must be between {MIN_PASSWORD_LENGTH} and {MAX_PASSWORD_LENGTH} characters."
+        )
+```
+
+### Why The New Version Is Safer
+
+The updated version rejects oversized passwords before calling Argon2. It still keeps the strong minimum length requirement, but it also makes resource usage more predictable. This reduces denial-of-service risk without weakening password hashing.
+
+## Ethics Statement
+
+AI-assisted development does not remove legal or ethical responsibility from the developer. In this lab, AI was used as a coding assistant, but the human developer remains responsible for deciding what code is accepted, how it is tested, and whether it is safe enough to submit or deploy. AI tool usage becomes human authorship when the developer reviews, modifies, verifies, and intentionally adopts the output as part of their own work. At that point, the developer cannot treat defects as someone else's problem.
+
+Intellectual property ownership also requires care. AI-generated code may be influenced by patterns in training data, project context, or prompts. A responsible developer should avoid copying unknown proprietary material, document AI assistance when required, and ensure the final work complies with course, employer, and licensing expectations.
+
+The Majority Problem is especially important in security work. AI systems often generate answers that reflect common patterns, but common code is not always secure code. Many widely repeated examples use weak validation, unsafe defaults, missing rate limits, poor session handling, or outdated cryptography. A solution can look normal and still create real risk for users.
+
+For that reason, DevSecOps verification is necessary. Static scanners such as Bandit and Semgrep help identify known risky patterns, while fuzz testing explores unusual inputs such as null bytes, Unicode edge cases, invalid types, and very long strings. These tools do not prove perfect security, but they make assumptions visible and reduce the chance that AI-generated code is trusted without evidence. Ethical AI-assisted development means combining AI speed with human accountability, security testing, documentation, and a willingness to remediate weaknesses before users are exposed to harm.
+
+## Conclusion
+
+This lab showed that AI can help create useful code quickly, but the code still needs security review. The authentication module passed Bandit, Semgrep, and Hypothesis fuzz testing, and a Flask wrapper was created for OWASP ZAP testing. Even though the static scanners did not find issues, manual review found a realistic hardening improvement around password length limits. My main takeaway is that DevSecOps verification is not just a final checklist. It is the process that turns generated code into code that has been reviewed, tested, and improved.
+
+## References
+
+- Argon2-cffi documentation: https://argon2-cffi.readthedocs.io/
+- Bandit documentation: https://bandit.readthedocs.io/
+- Semgrep documentation: https://semgrep.dev/docs/
+- Hypothesis documentation: https://hypothesis.readthedocs.io/
+- Flask documentation: https://flask.palletsprojects.com/
+- OWASP ZAP documentation: https://www.zaproxy.org/docs/
+- OWASP Authentication Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
